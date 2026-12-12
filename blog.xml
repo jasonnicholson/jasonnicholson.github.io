@@ -9,8 +9,84 @@
 <link>https://jasonhnicholson.com/blog.html</link>
 <atom:link href="https://jasonhnicholson.com/blog.xml" rel="self" type="application/rss+xml"/>
 <description></description>
-<generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 07 Sep 2026 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Sat, 12 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Small PRs: What the Evidence Says</title>
+  <link>https://jasonhnicholson.com/posts/2026/12/12-small-prs-what-the-evidence-says.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How this post was written
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude, an AI model made by Anthropic, wrote this post. Jason raised the question, brought the first list of claims from an earlier conversation, and asked for each one to be checked against its original source. He then read the research notes and asked for them to be turned into this post. Claude found and read the sources. Where a source could not be read, that is said below.</p>
+</div>
+</div>
+<p>“Keep your pull requests small” is common advice. The usual reason given is speed: small PRs get reviewed and merged faster. Checking the sources gives a slightly different answer. The evidence that small PRs get a <em>better</em> review is strong. The evidence that they <em>merge faster</em> is mixed.</p>
+<section id="reviewers-lose-effectiveness-on-large-changes" class="level2">
+<h2 class="anchored" data-anchor-id="reviewers-lose-effectiveness-on-large-changes">Reviewers lose effectiveness on large changes</h2>
+<p>The best-known numbers come from a study SmartBear ran at Cisco: 2,500 reviews of 3.2 million lines of code by 50 developers over ten months (<a href="https://files.cnblogs.com/dangjian/BestPracticesForPeerCodeReview.pdf">SmartBear white paper</a>). It recommends three limits:</p>
+<ul>
+<li><strong>Size:</strong> review fewer than 200–400 lines at a time. Defects found per thousand lines drop off sharply past about 300 lines.</li>
+<li><strong>Speed:</strong> read at under 300–500 lines an hour. Above about 1,000 lines an hour, the reviewer is probably not really reading the code.</li>
+<li><strong>Time:</strong> stop after 60–90 minutes. After that, reviewers stop finding new defects.</li>
+</ul>
+<p>Put together, 400 lines is about the most one sitting can review well, so a 1,000-line PR needs two or three sittings. That last step is arithmetic, not a finding from the study.</p>
+<p>Two caveats. SmartBear sells a code review tool, and this is a single-company study that was not peer-reviewed. Also, the measure is defect <em>density</em>, which can fall on a large review just because there are more lines to divide by.</p>
+<p>A Microsoft study points the same way using a different measure (<a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2015/05/PID3556473.pdf">Czerwonka, Greiler &amp; Tilford, 2015</a>). The more files a review touches, the smaller the share of comments the author finds useful. The drop becomes noticeable at <strong>20 or more changed files</strong>. The same paper found that only about 15% of review comments point to a possible defect. At least half are about long-term maintainability.</p>
+</section>
+<section id="what-the-big-companies-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-big-companies-do">What the big companies do</h2>
+<p>Google’s public guide, <a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Small CLs</a>, says that about 100 lines is usually a reasonable size for a change and 1,000 is usually too large. It counts files as well as lines: 200 lines in one file may be fine, but 200 lines across 50 files usually isn’t. It also makes a scheduling argument: a reviewer can find five minutes several times more easily than one free 30-minute block. This is guidance, not data.</p>
+<p>The data comes from <a href="https://research.google/pubs/modern-code-review-a-case-study-at-google/"><em>Modern Code Review: A Case Study at Google</em></a> (Sadowski et al., 2018), which covers about 9 million reviewed changes:</p>
+<ul>
+<li>The median change modifies <strong>24 lines</strong>. Over 35% touch a single file, and about 90% touch fewer than 10.</li>
+<li>The median wait for first feedback is <strong>under an hour</strong> for small changes and <strong>about 5 hours</strong> for very large ones.</li>
+<li>The median for the whole review is under 4 hours.</li>
+</ul>
+<p>An earlier study across AMD, Microsoft, Google Chrome, Android and several open-source projects found the same pattern (<a href="https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/">Rigby &amp; Bird, 2013</a>). One of its “convergent practices” is simply “change sizes are small”: median changes of 25–78 lines, with reviews taking about a day. The authors argue that short reviews depend on small changes, but they show the two go together rather than proving one causes the other.</p>
+</section>
+<section id="industry-data-with-a-grain-of-salt" class="level2">
+<h2 class="anchored" data-anchor-id="industry-data-with-a-grain-of-salt">Industry data, with a grain of salt</h2>
+<p>Vendors of PR analytics tools report the same trend. <a href="https://linearb.io/blog/pull-request-pickup-time">LinearB</a> says small PRs are picked up much faster, and its benchmarks put the “elite” PR size at under about 100 changed lines. <a href="https://graphite.dev/research/median-pr_size">Graphite</a> reports a median PR of about 50 lines, and says review time, merge time and comments per line all improve as PRs get smaller. Both companies sell tools that encourage small PRs, and neither dataset is peer-reviewed, so treat this as support rather than proof.</p>
+</section>
+<section id="the-counterpoint-small-prs-may-not-merge-faster" class="level2">
+<h2 class="anchored" data-anchor-id="the-counterpoint-small-prs-may-not-merge-faster">The counterpoint: small PRs may not merge faster</h2>
+<p>The largest independent study I found disagrees on speed. <a href="https://arxiv.org/abs/2203.05045">Kudrjavets, Nagappan &amp; Rastogi (MSR 2022)</a> looked at about 845,000 pull requests from 100 popular GitHub projects in ten languages. They found that PR size has no relationship to time to merge. Data from Gerrit and Phabricator, about 400,000 more reviews, gave the same result.</p>
+<p>This doesn’t cancel the evidence above. The study covers open-source projects only, measures time to merge rather than review quality or time to first review, and can’t tell whether people choose to keep hard changes small. But it does mean “small PRs merge faster” shouldn’t be stated as settled.</p>
+<p>An older study pulls in a different direction (<a href="https://www.st.uni-trier.de/diehl/pubs/msr08.pdf">Weißgerber, Neu &amp; Diehl, 2008</a>): in two open-source projects, smaller patches were more likely to be <em>accepted</em>. That is about acceptance, not speed.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The strongest case for small PRs is about attention, not throughput:</p>
+<ul>
+<li>Reviewers find fewer defects past about 400 lines and 60–90 minutes.</li>
+<li>Comments get less useful once a review touches 20 or more files.</li>
+<li>Google’s median change is 24 lines, and small changes there get first feedback within an hour.</li>
+<li>Whether small PRs <em>merge</em> faster is less clear. One large study found no link.</li>
+</ul>
+<p>One more claim is common in this debate: that most of a PR’s delay is the wait before anyone starts reviewing. It fits the numbers above, but I found no primary source that measures it directly, so treat it as an observation.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>programming</category>
+  <guid>https://jasonhnicholson.com/posts/2026/12/12-small-prs-what-the-evidence-says.html</guid>
+  <pubDate>Sat, 12 Dec 2026 05:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Notes on FFT</title>
   <link>https://jasonhnicholson.com/posts/2026/09/07-notes-on-fft.html</link>
@@ -9766,525 +9842,6 @@ font-style: inherit;">"outputfile"</span></span></code></pre></div></div>
   <category>programming</category>
   <category>video</category>
   <guid>https://jasonhnicholson.com/posts/2025/11/28-Encoding-many-videos-with-ffmpeg-handbrake-and-nvencc.html</guid>
-  <pubDate>Fri, 28 Nov 2025 05:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>Setting up a website and email - DNS, GitHub, Markdown</title>
-  <link>https://jasonhnicholson.com/posts/2025/11/28-setting-up-a-website-and-email.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p>I recently migrated away from BlueHost and WordPress to a static site generator using GitHub Pages and Quarto. I moved my email from Bluehost to <a href="https://purelymail.com/">purelymail.com</a>.The process involved several steps, including setting up DNS records, configuring GitHub, and converting my content to Markdown format. Here’s a brief analysis.</p>
-<section id="cost-comparison" class="level2">
-<h2 class="anchored" data-anchor-id="cost-comparison">Cost Comparison</h2>
-<p>Bluehost was my previous hosting provider, where I had both my website and email services. Bluehost’s business model initial is inexpensive at around $5/month ($180 per 3 year term), but after a few years, it becomes 3x the cost. i.e.&nbsp;It costs me around $540 for hosting for a 3 year term to host a basic website with email. I need a basic site and email so Bluehost was more than I needed. As well, WordPress is a huge time suck. I wanted something simpler. Domains are around $15/year + $15/year for privacy protection from Bluehost. NameCheap charges around $12/year domain and privacy protection. Purelymail.com charges $10 a year for email hosting. GitHub Pages is free for public repositories. Quarto is free for open source projects. Overall, my new setup costs around $22/year. This is a significant cost saving compared to Bluehost.</p>
-</section>
-<section id="registrar-migration-and-dns-setup-for-github-pages" class="level2">
-<h2 class="anchored" data-anchor-id="registrar-migration-and-dns-setup-for-github-pages">Registrar migration and DNS setup for Github Pages</h2>
-<p>I moved my domain registration from Bluehost to NameCheap. This was a straightforward. Follow the prompts on the screen.</p>
-<p>The following have to be set up in DNS on NameCheap so that it points to GitHub Pages.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Host</th>
-<th>Type</th>
-<th>Value</th>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>@</td>
-<td>A</td>
-<td>185.199.108.153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>@</td>
-<td>A</td>
-<td>185.199.109.153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>@</td>
-<td>A</td>
-<td>185.199.110.153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>@</td>
-<td>A</td>
-<td>185.199.111.153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>@</td>
-<td>AAAA</td>
-<td>2606:50c0:8000::153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>@</td>
-<td>AAAA</td>
-<td>2606:50c0:8001::153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>@</td>
-<td>AAAA</td>
-<td>2606:50c0:8002::153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>@</td>
-<td>AAAA</td>
-<td>2606:50c0:8003::153</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>www</td>
-<td>CNAME</td>
-<td>your-github-username.github.io</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>_GITHUB-PAGES-CHALLENGE-username</td>
-<td>TXT</td>
-<td><code>token-provided-by-github</code></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p><br> For purelymail.com email hosting, I added the following DNS records:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Host</th>
-<th>Type</th>
-<th>Value</th>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>@</td>
-<td>MX</td>
-<td>MAILSERVER.PURELYMAIL.COM</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>PURELYMAIL1._DOMAINKEY</td>
-<td>CNAME</td>
-<td>KEY1.DKIMROOT.PURELYMAIL.COM</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>PURELYMAIL2._DOMAINKEY</td>
-<td>CNAME</td>
-<td>KEY2.DKIMROOT.PURELYMAIL.COM</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>PURELYMAIL3._DOMAINKEY</td>
-<td>CNAME</td>
-<td>KEY3.DKIMROOT.PURELYMAIL.COM</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>_DMARC</td>
-<td>CNAME</td>
-<td>DMARCROOT.PURELYMAIL.COM</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>@</td>
-<td>TXT</td>
-<td>purelymail_ownership_proof=<code>token-provided-by-purelymail.com</code></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>@</td>
-<td>TXT</td>
-<td>v=spf1 include:_spf.purelymail.com ~all</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="githhub-pages-setup" class="level2">
-<h2 class="anchored" data-anchor-id="githhub-pages-setup">GithHub Pages setup</h2>
-<p>I created a new public repository on GitHub named <code>your-github-username.github.io</code>. This is required for GitHub Pages to work with a custom domain.</p>
-<p>I validated my domain ownership by adding the TXT record mentioned above in the DNS setup section.</p>
-<p>I configured the repository settings to enable GitHub Pages, selecting the gh-pages branch as the source.</p>
-<p>I used a <code>git worktree</code> workflow to deploy the site to the <code>gh-pages</code> branch while keeping the main branch for content development. This has the advantage of allowing you to use Git LFS for large files in the main branch while not use LFS in the gh-pages branch. The deploy script is shown below:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#!/usr/bin/env julia</span></span>
-<span id="cb1-2"></span>
-<span id="cb1-3">SITE_DIR <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">abspath</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">joinpath</span>(<span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@__DIR__</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">".."</span>,<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"_site"</span>))</span>
-<span id="cb1-4"></span>
-<span id="cb1-5"><span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@info</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"SITE_DIR: </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>SITE_DIR<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb1-6"></span>
-<span id="cb1-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Minimal deploy script for Quarto sites.</span></span>
-<span id="cb1-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Uses `quarto render` to build the site.</span></span>
-<span id="cb1-9"></span>
-<span id="cb1-10"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(cmd<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">Cmd</span>)</span>
-<span id="cb1-11">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">println</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>cmd<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb1-12">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run</span>(cmd)</span>
-<span id="cb1-13"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span></span>
-<span id="cb1-14"></span>
-<span id="cb1-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># If not running in CI, try to clean up any existing worktree so the</span></span>
-<span id="cb1-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># script can start from a clean state.</span></span>
-<span id="cb1-17"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">if</span> !<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">haskey</span>(<span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">ENV</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"CI"</span>)</span>
-<span id="cb1-18">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">try</span></span>
-<span id="cb1-19">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git clean -xfd`</span>)</span>
-<span id="cb1-20">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rm</span>(SITE_DIR, force<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">true</span>, recursive<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">true</span>)</span>
-<span id="cb1-21">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git worktree remove $SITE_DIR --force`</span>)</span>
-<span id="cb1-22">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git branch -D gh-pages`</span>)</span>
-<span id="cb1-23">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">catch</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">e</span></span>
-<span id="cb1-24">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># ignore if they don't exist</span></span>
-<span id="cb1-25">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span></span>
-<span id="cb1-26"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span></span>
-<span id="cb1-27"></span>
-<span id="cb1-28"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Create a gh-pages worktree</span></span>
-<span id="cb1-29"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git worktree add --orphan -B gh-pages $SITE_DIR`</span>)</span>
-<span id="cb1-30"></span>
-<span id="cb1-31"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Back up the SITE_DIR/.git file (Quarto may wipe it out)</span></span>
-<span id="cb1-32">dot_git_file <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">joinpath</span>(SITE_DIR, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">".git"</span>)</span>
-<span id="cb1-33">dot_git_contents <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">nothing</span></span>
-<span id="cb1-34">dot_git_contents <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">read</span>(dot_git_file, <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">String</span>)</span>
-<span id="cb1-35"><span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@info</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Backed up </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>dot_git_file<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb1-36"></span>
-<span id="cb1-37"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Render the Quarto site</span></span>
-<span id="cb1-38"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`quarto render`</span>)</span>
-<span id="cb1-39"></span>
-<span id="cb1-40"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Restore backed-up .git file</span></span>
-<span id="cb1-41"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">open</span>(dot_git_file, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"w"</span>) <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">do</span> io</span>
-<span id="cb1-42">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">write</span>(io, dot_git_contents)</span>
-<span id="cb1-43"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span></span>
-<span id="cb1-44"><span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@info</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Restored </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>dot_git_file<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb1-45"></span>
-<span id="cb1-46"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Get current commit hash</span></span>
-<span id="cb1-47">current_hash <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">readchomp</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git rev-parse --short HEAD`</span>)</span>
-<span id="cb1-48"></span>
-<span id="cb1-49"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cd</span>(SITE_DIR) <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">do</span></span>
-<span id="cb1-50">  <span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@info</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Current directory: </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pwd</span>())<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb1-51">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">try</span></span>
-<span id="cb1-52">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git add --all .`</span>)</span>
-<span id="cb1-53">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git commit -m "Deploy Quarto site to gh-pages $current_hash"`</span>)</span>
-<span id="cb1-54">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git push --force origin gh-pages`</span>)</span>
-<span id="cb1-55">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">catch</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">e</span></span>
-<span id="cb1-56">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># if there are no changes to commit, continue</span></span>
-<span id="cb1-57">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span>  </span>
-<span id="cb1-58"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span></span>
-<span id="cb1-59"></span>
-<span id="cb1-60"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">if</span> !<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">haskey</span>(<span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">ENV</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"CI"</span>)</span>
-<span id="cb1-61">  <span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@info</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"CI not detected; cleaning up worktree and gh-pages branch"</span></span>
-<span id="cb1-62">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">try</span></span>
-<span id="cb1-63">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git worktree remove $SITE_DIR --force`</span>)</span>
-<span id="cb1-64">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">run_cmd</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`git branch -D gh-pages`</span>)</span>
-<span id="cb1-65">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">catch</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">e</span></span>
-<span id="cb1-66">    <span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@warn</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Failed to clean up: </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>e<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb1-67">  <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span></span>
-<span id="cb1-68"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">else</span></span>
-<span id="cb1-69">  <span class="pp" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">@info</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"CI detected; skipping worktree cleanup"</span></span>
-<span id="cb1-70"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">end</span></span></code></pre></div></div>
-
-
-</section>
-
- ]]></description>
-  <category>devOps</category>
-  <category>computing</category>
-  <guid>https://jasonhnicholson.com/posts/2025/11/28-setting-up-a-website-and-email.html</guid>
   <pubDate>Fri, 28 Nov 2025 05:00:00 GMT</pubDate>
 </item>
 </channel>

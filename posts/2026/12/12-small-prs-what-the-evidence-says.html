@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="dcterms.date" content="2026-12-12">
 
-<title>Heun’s Method – Jason H. Nicholson</title>
+<title>Small PRs: What the Evidence Says – Jason H. Nicholson</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,47 +27,29 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../">
-<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e8d73ba0db6485cb7457c5fee269cd24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fb0f570ac9af106c2463ebab5abcf132.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-0aad3c93a359a33950a0c244cd613544.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-18d601e901fa3ec7ab698ac7fb22721f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -95,40 +78,11 @@ div.csl-indent {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -151,6 +105,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,13 +135,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -279,6 +240,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -288,6 +250,7 @@ window.Quarto = {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -300,22 +263,21 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../../index.html">
     <span class="navbar-title">Jason H. Nicholson</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../blog.html"> 
+    <a class="nav-link" href="../../../blog.html"> 
 <span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item dropdown ">
@@ -324,182 +286,200 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-pages">    
         <li>
-    <a class="dropdown-item" href="../../pages/calculators/index.html">
+    <a class="dropdown-item" href="../../../pages/calculators/index.html">
  <span class="dropdown-text">Calculators</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../pages/numerical-methods/index.html">
+    <a class="dropdown-item" href="../../../pages/numerical-methods/index.html">
  <span class="dropdown-text">Numerical Methods</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../pages/regularizeNd/index.html">
+    <a class="dropdown-item" href="../../../pages/regularizeNd/index.html">
  <span class="dropdown-text">regularizeNd</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../pages/system-identification/index.html">
+    <a class="dropdown-item" href="../../../pages/system-identification/index.html">
  <span class="dropdown-text">System Identification</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html"> 
+    <a class="nav-link" href="../../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../contact.html"> 
+    <a class="nav-link" href="../../../contact.html"> 
 <span class="menu-text">Contact</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Small PRs: What the Evidence Says</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">programming</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 12, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#description" id="toc-description" class="nav-link active" data-scroll-target="#description">Description</a></li>
+  <li><a href="#reviewers-lose-effectiveness-on-large-changes" id="toc-reviewers-lose-effectiveness-on-large-changes" class="nav-link active" data-scroll-target="#reviewers-lose-effectiveness-on-large-changes">Reviewers lose effectiveness on large changes</a></li>
+  <li><a href="#what-the-big-companies-do" id="toc-what-the-big-companies-do" class="nav-link" data-scroll-target="#what-the-big-companies-do">What the big companies do</a></li>
+  <li><a href="#industry-data-with-a-grain-of-salt" id="toc-industry-data-with-a-grain-of-salt" class="nav-link" data-scroll-target="#industry-data-with-a-grain-of-salt">Industry data, with a grain of salt</a></li>
+  <li><a href="#the-counterpoint-small-prs-may-not-merge-faster" id="toc-the-counterpoint-small-prs-may-not-merge-faster" class="nav-link" data-scroll-target="#the-counterpoint-small-prs-may-not-merge-faster">The counterpoint: small PRs may not merge faster</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Heun’s Method</h1>
+
+
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-<p>← <a href="./">Numerical Methods</a></p>
-<p>Source inspiration: <span class="citation" data-cites="mathewsSite">(<a href="#ref-mathewsSite" role="doc-biblioref">Mathew 2000-2019</a>)</span>.</p>
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Heun’s method solves the initial value problem <span class="math inline">\(y' = f(t, y)\)</span>, <span class="math inline">\(y(t_0) = y_0\)</span>, on <span class="math inline">\([t_0, b]\)</span>, at the grid points <span class="math inline">\(t_n = t_0 + nh\)</span> of <span class="math inline">\(m\)</span> subintervals of width <span class="math inline">\(h = (b - t_0)/m\)</span>. It writes <span class="math inline">\(y(t_{n+1}) = y(t_n) + \int_{t_n}^{t_{n+1}} f(t, y(t))\,dt\)</span>, approximates the integral by the trapezoidal rule, and predicts the unknown <span class="math inline">\(y(t_{n+1})\)</span> inside it with an Euler step:</p>
-<p><span class="math display">\[
-p_{n+1} = y_n + h\,f(t_n, y_n), \qquad
-y_{n+1} = y_n + \frac{h}{2}\Bigl(f(t_n, y_n) + f(t_{n+1}, p_{n+1})\Bigr).
-\]</span></p>
-<p>Some books call this the improved or modified Euler method; Mathews’ modified Euler method, on the Euler page, is the midpoint method.</p>
-<p>Mathews’ theorem for the method assumes that <span class="math inline">\(f\)</span> is continuous and Lipschitz in <span class="math inline">\(y\)</span>, and his precision theorem that the solution is in <span class="math inline">\(C^3[t_0, b]\)</span>. Then, in general, the local truncation error is <span class="math inline">\(O(h^3)\)</span> and the global error, including the final global error at <span class="math inline">\(t = b\)</span>, is <span class="math inline">\(O(h^2)\)</span>: for small <span class="math inline">\(h\)</span>, halving <span class="math inline">\(h\)</span> divides the error by about 4, against 2 for Euler’s method.</p>
-<p>The animations use <span class="math inline">\(y' = 1 - t\sqrt[3]{y}\)</span>, <span class="math inline">\(y(0) = 1\)</span> on <span class="math inline">\([0, 5]\)</span>, with <span class="math inline">\(y(5) = 0.0081199205\)</span>. Here <span class="math inline">\(f\)</span> is not Lipschitz near <span class="math inline">\(y = 0\)</span>, but the solution never falls below <span class="math inline">\(y(5)\)</span>. At <span class="math inline">\(m = 150\)</span>, the last frame of Mathews’ animation, Heun’s method gives <span class="math inline">\(y_{150} = 0.0081236\)</span>, the value it prints. The table gives the error <span class="math inline">\(y_m - y(5)\)</span> and the largest error at any grid point, each with its ratio to the row above:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(h\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(y_m\)</span></th>
-<th style="text-align: right;">error at <span class="math inline">\(t = 5\)</span></th>
-<th style="text-align: right;">ratio</th>
-<th style="text-align: right;">largest error</th>
-<th style="text-align: right;">ratio</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">150</td>
-<td style="text-align: right;">0.03333</td>
-<td style="text-align: right;">0.0081235818</td>
-<td style="text-align: right;"><span class="math inline">\(3.661 \times 10^{-6}\)</span></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;"><span class="math inline">\(3.273 \times 10^{-4}\)</span></td>
-<td style="text-align: right;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">300</td>
-<td style="text-align: right;">0.01667</td>
-<td style="text-align: right;">0.0081203664</td>
-<td style="text-align: right;"><span class="math inline">\(4.459 \times 10^{-7}\)</span></td>
-<td style="text-align: right;">8.21</td>
-<td style="text-align: right;"><span class="math inline">\(7.699 \times 10^{-5}\)</span></td>
-<td style="text-align: right;">4.25</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">600</td>
-<td style="text-align: right;">0.00833</td>
-<td style="text-align: right;">0.0081200086</td>
-<td style="text-align: right;"><span class="math inline">\(8.818 \times 10^{-8}\)</span></td>
-<td style="text-align: right;">5.06</td>
-<td style="text-align: right;"><span class="math inline">\(1.870 \times 10^{-5}\)</span></td>
-<td style="text-align: right;">4.12</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1200</td>
-<td style="text-align: right;">0.00417</td>
-<td style="text-align: right;">0.0081199404</td>
-<td style="text-align: right;"><span class="math inline">\(1.995 \times 10^{-8}\)</span></td>
-<td style="text-align: right;">4.42</td>
-<td style="text-align: right;"><span class="math inline">\(4.608 \times 10^{-6}\)</span></td>
-<td style="text-align: right;">4.06</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2400</td>
-<td style="text-align: right;">0.00208</td>
-<td style="text-align: right;">0.0081199252</td>
-<td style="text-align: right;"><span class="math inline">\(4.762 \times 10^{-9}\)</span></td>
-<td style="text-align: right;">4.19</td>
-<td style="text-align: right;"><span class="math inline">\(1.144 \times 10^{-6}\)</span></td>
-<td style="text-align: right;">4.03</td>
-</tr>
-</tbody>
-</table>
-<p>The error at <span class="math inline">\(t = 5\)</span> alone misleads: at <span class="math inline">\(m = 150\)</span> it is about twice Euler’s, and it stays larger than Euler’s up to <span class="math inline">\(m = 205\)</span>, although Heun’s largest error is 69 times smaller.</p>
-<p>Heun’s method is explicit, and in general, on <span class="math inline">\(y' = \lambda y\)</span>, each step multiplies the error by <span class="math inline">\(1 + z + z^2/2\)</span> with <span class="math inline">\(z = h\lambda\)</span>; for real <span class="math inline">\(z &lt; 0\)</span> this has size at most 1 only for <span class="math inline">\(-2 \le z \le 0\)</span>, Euler’s limit too. Here <span class="math inline">\(\partial f/\partial y = -t/(3y^{2/3})\)</span> reaches <span class="math inline">\(-41.3\)</span> at <span class="math inline">\(t = 5\)</span>, so for steps longer than about <span class="math inline">\(h = 0.0485\)</span> (<span class="math inline">\(m \le 103\)</span>), <span class="math inline">\(h\,|\partial f/\partial y|\)</span> along the solution exceeds 2 before <span class="math inline">\(t = 5\)</span>, and every such run ends with a larger error than it had just before that point. At <span class="math inline">\(m = 70\)</span> that point is <span class="math inline">\(t \approx 4.40\)</span>, and the error grows from <span class="math inline">\(1.0 \times 10^{-4}\)</span> just before it to <span class="math inline">\(9.0 \times 10^{-3}\)</span>, so <span class="math inline">\(y_{70} = 0.0171\)</span>, about twice <span class="math inline">\(y(5)\)</span>. For <span class="math inline">\(m \le 68\)</span> some predictions <span class="math inline">\(p_{n+1}\)</span> are negative, so those runs also depend on how <span class="math inline">\(\sqrt[3]{y}\)</span> is taken there (the real cube root on this site).</p>
-<p>Heun’s method is <a href="../eulers-method-for-odes/">Euler’s method</a> with a trapezoidal correction, equation (4) of <a href="../predictor-corrector-methods/">Predictor-Corrector Methods</a>, and a second-order <a href="../runge-kutta-method/">Runge-Kutta method</a>; RK4 and the <a href="../taylor-series-method-for-odes/">Taylor Series Method</a> reach higher orders.</p>
-
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How this post was written
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude, an AI model made by Anthropic, wrote this post. Jason raised the question, brought the first list of claims from an earlier conversation, and asked for each one to be checked against its original source. He then read the research notes and asked for them to be turned into this post. Claude found and read the sources. Where a source could not be read, that is said below.</p>
+</div>
+</div>
+<p>“Keep your pull requests small” is common advice. The usual reason given is speed: small PRs get reviewed and merged faster. Checking the sources gives a slightly different answer. The evidence that small PRs get a <em>better</em> review is strong. The evidence that they <em>merge faster</em> is mixed.</p>
+<section id="reviewers-lose-effectiveness-on-large-changes" class="level2">
+<h2 class="anchored" data-anchor-id="reviewers-lose-effectiveness-on-large-changes">Reviewers lose effectiveness on large changes</h2>
+<p>The best-known numbers come from a study SmartBear ran at Cisco: 2,500 reviews of 3.2 million lines of code by 50 developers over ten months (<a href="https://files.cnblogs.com/dangjian/BestPracticesForPeerCodeReview.pdf">SmartBear white paper</a>). It recommends three limits:</p>
+<ul>
+<li><strong>Size:</strong> review fewer than 200–400 lines at a time. Defects found per thousand lines drop off sharply past about 300 lines.</li>
+<li><strong>Speed:</strong> read at under 300–500 lines an hour. Above about 1,000 lines an hour, the reviewer is probably not really reading the code.</li>
+<li><strong>Time:</strong> stop after 60–90 minutes. After that, reviewers stop finding new defects.</li>
+</ul>
+<p>Put together, 400 lines is about the most one sitting can review well, so a 1,000-line PR needs two or three sittings. That last step is arithmetic, not a finding from the study.</p>
+<p>Two caveats. SmartBear sells a code review tool, and this is a single-company study that was not peer-reviewed. Also, the measure is defect <em>density</em>, which can fall on a large review just because there are more lines to divide by.</p>
+<p>A Microsoft study points the same way using a different measure (<a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2015/05/PID3556473.pdf">Czerwonka, Greiler &amp; Tilford, 2015</a>). The more files a review touches, the smaller the share of comments the author finds useful. The drop becomes noticeable at <strong>20 or more changed files</strong>. The same paper found that only about 15% of review comments point to a possible defect. At least half are about long-term maintainability.</p>
+</section>
+<section id="what-the-big-companies-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-big-companies-do">What the big companies do</h2>
+<p>Google’s public guide, <a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Small CLs</a>, says that about 100 lines is usually a reasonable size for a change and 1,000 is usually too large. It counts files as well as lines: 200 lines in one file may be fine, but 200 lines across 50 files usually isn’t. It also makes a scheduling argument: a reviewer can find five minutes several times more easily than one free 30-minute block. This is guidance, not data.</p>
+<p>The data comes from <a href="https://research.google/pubs/modern-code-review-a-case-study-at-google/"><em>Modern Code Review: A Case Study at Google</em></a> (Sadowski et al., 2018), which covers about 9 million reviewed changes:</p>
+<ul>
+<li>The median change modifies <strong>24 lines</strong>. Over 35% touch a single file, and about 90% touch fewer than 10.</li>
+<li>The median wait for first feedback is <strong>under an hour</strong> for small changes and <strong>about 5 hours</strong> for very large ones.</li>
+<li>The median for the whole review is under 4 hours.</li>
+</ul>
+<p>An earlier study across AMD, Microsoft, Google Chrome, Android and several open-source projects found the same pattern (<a href="https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/">Rigby &amp; Bird, 2013</a>). One of its “convergent practices” is simply “change sizes are small”: median changes of 25–78 lines, with reviews taking about a day. The authors argue that short reviews depend on small changes, but they show the two go together rather than proving one causes the other.</p>
+</section>
+<section id="industry-data-with-a-grain-of-salt" class="level2">
+<h2 class="anchored" data-anchor-id="industry-data-with-a-grain-of-salt">Industry data, with a grain of salt</h2>
+<p>Vendors of PR analytics tools report the same trend. <a href="https://linearb.io/blog/pull-request-pickup-time">LinearB</a> says small PRs are picked up much faster, and its benchmarks put the “elite” PR size at under about 100 changed lines. <a href="https://graphite.dev/research/median-pr_size">Graphite</a> reports a median PR of about 50 lines, and says review time, merge time and comments per line all improve as PRs get smaller. Both companies sell tools that encourage small PRs, and neither dataset is peer-reviewed, so treat this as support rather than proof.</p>
+</section>
+<section id="the-counterpoint-small-prs-may-not-merge-faster" class="level2">
+<h2 class="anchored" data-anchor-id="the-counterpoint-small-prs-may-not-merge-faster">The counterpoint: small PRs may not merge faster</h2>
+<p>The largest independent study I found disagrees on speed. <a href="https://arxiv.org/abs/2203.05045">Kudrjavets, Nagappan &amp; Rastogi (MSR 2022)</a> looked at about 845,000 pull requests from 100 popular GitHub projects in ten languages. They found that PR size has no relationship to time to merge. Data from Gerrit and Phabricator, about 400,000 more reviews, gave the same result.</p>
+<p>This doesn’t cancel the evidence above. The study covers open-source projects only, measures time to merge rather than review quality or time to first review, and can’t tell whether people choose to keep hard changes small. But it does mean “small PRs merge faster” shouldn’t be stated as settled.</p>
+<p>An older study pulls in a different direction (<a href="https://www.st.uni-trier.de/diehl/pubs/msr08.pdf">Weißgerber, Neu &amp; Diehl, 2008</a>): in two open-source projects, smaller patches were more likely to be <em>accepted</em>. That is about acceptance, not speed.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The strongest case for small PRs is about attention, not throughput:</p>
+<ul>
+<li>Reviewers find fewer defects past about 400 lines and 60–90 minutes.</li>
+<li>Comments get less useful once a review touches 20 or more files.</li>
+<li>Google’s median change is 24 lines, and small changes there get first feedback within an hour.</li>
+<li>Whether small PRs <em>merge</em> faster is less clear. One large study found no link.</li>
+</ul>
+<p>One more claim is common in this debate: that most of a PR’s delay is the wait before anyone starts reviewing. It fits the numbers above, but I found no primary source that measures it directly, so treat it as an observation.</p>
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-mathewsSite" class="csl-entry" role="listitem">
-Mathew, John H. 2000-2019. <em>Numerical Analysis - Numerical Methods Modules</em>. <a href="https://web.archive.org/web/20190808102217/http://mathfaculty.fullerton.edu/mathews/n2003/NumericalUndergradMod.html">https://web.archive.org/web/20190808102217/http://mathfaculty.fullerton.edu/mathews/n2003/NumericalUndergradMod.html</a>.
-</div>
-</div></section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -578,7 +558,8 @@ Mathew, John H. 2000-2019. <em>Numerical Analysis - Numerical Methods Modules</e
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -587,8 +568,69 @@ Mathew, John H. 2000-2019. <em>Numerical Analysis - Numerical Methods Modules</e
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -602,6 +644,7 @@ Mathew, John H. 2000-2019. <em>Numerical Analysis - Numerical Methods Modules</e
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -764,44 +807,54 @@ Mathew, John H. 2000-2019. <em>Numerical Analysis - Numerical Methods Modules</e
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -899,6 +952,9 @@ Mathew, John H. 2000-2019. <em>Numerical Analysis - Numerical Methods Modules</e
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
